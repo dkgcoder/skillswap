@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkillSwap: peer skill exchange</title>
+<meta name="claude:search" content="SkillSwap is a peer skill exchange where students teach and learn using time credits instead of money. Browse a marketplace of skill offers, book sessions, track a credit wallet and ledger, and complete sessions as a mentor. Looks like a clean marketplace with teal and amber coin accents. Similar to a time bank or tutoring marketplace.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4F6;--sf:#fff;--ink:#14213D;--mu:#566174;--ln:#D6DDE5;--ac:#0F766E;--aci:#fff;--coin:#F2B01E;--coini:#3B2A00;--bad:#B42318;--badbg:#FDECEA;--ok:#067647;--okbg:#E6F6EC;--pill:#E7EDF2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1621;--sf:#162231;--ink:#E8EEF5;--mu:#9AA8BA;--ln:#2A3A4D;--ac:#2DD4BF;--aci:#04201C;--bad:#FF9C8F;--badbg:#3A1C1A;--ok:#5BD69A;--okbg:#10301F;--pill:#21324A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1621;--sf:#162231;--ink:#E8EEF5;--mu:#9AA8BA;--ln:#2A3A4D;--ac:#2DD4BF;--aci:#04201C;--bad:#FF9C8F;--badbg:#3A1C1A;--ok:#5BD69A;--okbg:#10301F;--pill:#21324A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:.2em 0 .3em;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:1.6em 0 .6em}h3{margin:.5em 0 .1em;font-size:1.1rem}
+p{margin:.2em 0}.mu{color:var(--mu)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:var(--sf);border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 0}
+.brand{font-weight:800;font-size:1.4rem;display:flex;align-items:center;gap:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl label{font-size:.8rem;color:var(--mu);display:flex;flex-direction:column;gap:2px}
+input,select,button{font:inherit;color:var(--ink)}
+input,select{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;min-height:40px;max-width:100%}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.coin{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--coin);color:var(--coini);font-weight:800;font-size:.9em;border:2px solid rgba(0,0,0,.12)}
+.bal{display:flex;align-items:center;gap:6px;font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav a{padding:10px 14px;text-decoration:none;color:var(--mu);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--coin)}
+main{padding:20px 0 60px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:16px 0}
+.filters label,.form label{display:flex;flex-direction:column;gap:3px;font-size:.85rem;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card.full{opacity:.75}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--pill);border-radius:99px;padding:2px 10px;font-size:.8rem}
+.foot{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px}
+.foot .r{margin-left:auto}
+button{cursor:pointer;border-radius:8px;padding:8px 14px;border:1px solid var(--ln);background:var(--sf);font-weight:600;min-height:40px}
+button.pri{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+button.bad{color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.st{border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.st.Booked{background:var(--pill)}.st.Completed{background:var(--okbg);color:var(--ok)}.st.Cancelled{background:var(--badbg);color:var(--bad)}
+.msg{border-radius:8px;padding:0;margin:8px 0}
+.msg.ok,.msg.err{padding:8px 12px}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.err{background:var(--badbg);color:var(--bad)}
+.empty{border:2px dashed var(--ln);border-radius:14px;padding:28px;text-align:center;color:var(--mu)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.row .g{flex:1 1 220px}.row .id{font-variant-numeric:tabular-nums;font-weight:600}
+.big{display:flex;align-items:center;gap:12px;font-size:2.4rem;font-weight:800}
+.big .coin{font-size:1.3rem}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--ln)}th{font-size:.85rem;color:var(--mu)}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.form{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.form .w{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+dialog{border:1px solid var(--ln);border-radius:16px;background:var(--sf);color:var(--ink);padding:20px;width:min(480px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;max-width:92vw;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+footer{padding:20px 0 40px;color:var(--mu);font-size:.85rem}
+@media(max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+:root{--ol:#14213D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ol:#05080D}}
+:root[data-theme="dark"]{--ol:#05080D}
+body{background-image:radial-gradient(circle at 12% 8%,rgba(45,212,191,.2),transparent 45%),radial-gradient(circle at 88% 85%,rgba(242,176,30,.2),transparent 45%);background-attachment:fixed}
+#net{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+header{border-bottom:3px solid var(--ol)}
+h1{text-shadow:3px 3px 0 var(--coin)}
+.card,.row,.form,.tw,dialog{border:3px solid var(--ol);box-shadow:5px 5px 0 var(--ol)}
+.card{border-radius:18px;transition:transform .15s ease,box-shadow .15s;will-change:transform}
+.card:hover{box-shadow:9px 9px 0 var(--ol)}
+.empty{border:3px dashed var(--ol)}
+input,select{border:2px solid var(--ol)}
+button{border:3px solid var(--ol);box-shadow:3px 3px 0 var(--ol);font-weight:800;transition:transform .08s,box-shadow .08s}
+button:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ol)}
+button:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--ol)}
+button.pri{background:var(--coin);color:var(--coini);border-color:var(--ol)}
+button.bad{border-color:var(--ol)}
+.pill,.st{border:2px solid var(--ol);font-weight:600}
+.pills .pill:first-child{background:var(--coin);color:var(--coini)}
+.coin{border:3px solid var(--ol)}
+nav a[aria-current=page]{border-bottom:5px solid var(--coin)}
+.toast.msg{border:3px solid var(--ol)}
+.brand .coin{animation:wob 2.5s ease-in-out infinite}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.stage{position:relative;width:240px;height:200px;flex:none;margin:0 auto}
+.cw{position:absolute;width:max-content;perspective:600px;animation:bob 3s ease-in-out infinite}
+.coin3d{position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin 6s linear infinite}
+.face{position:absolute;inset:0;border-radius:50%;background:var(--coin);border:4px solid var(--ol);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--s)*.38);color:var(--coini)}
+.face.f{transform:translateZ(5px);backface-visibility:hidden}
+.face.b{transform:rotateY(180deg) translateZ(5px);backface-visibility:hidden}
+.face.m{background:#D9951A}
+.bubble{position:absolute;right:0;bottom:0;background:var(--sf);border:3px solid var(--ol);border-radius:14px;padding:4px 10px;font-weight:800;font-size:.85rem;box-shadow:3px 3px 0 var(--ol);transform:rotate(4deg)}
+.grid.pop .card{animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.grid.pop .card:nth-child(2){animation-delay:.05s}.grid.pop .card:nth-child(3){animation-delay:.1s}.grid.pop .card:nth-child(4){animation-delay:.15s}.grid.pop .card:nth-child(5){animation-delay:.2s}.grid.pop .card:nth-child(6){animation-delay:.25s}.grid.pop .card:nth-child(n+7){animation-delay:.3s}
+dialog[open]{animation:dpop .35s cubic-bezier(.3,1.6,.5,1)}
+#hb.flip{animation:flip .7s ease}
+@keyframes spin{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px) rotate(-3deg)}}
+@keyframes dpop{from{opacity:0;transform:scale(.7) rotate(-2deg)}}
+@keyframes flip{from{transform:perspective(200px) rotateY(0)}to{transform:perspective(200px) rotateY(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{transition:background-color .4s,color .4s;background-size:150% 150%;animation:drift 16s ease-in-out infinite alternate}
+.row{animation:slide .45s cubic-bezier(.3,1.4,.5,1) backwards}
+.list .row:nth-child(2){animation-delay:.06s}.list .row:nth-child(3){animation-delay:.12s}.list .row:nth-child(n+4){animation-delay:.18s}
+.card .coin{animation:wob 3s ease-in-out infinite}
+#theme{min-width:96px}
+@keyframes drift{from{background-position:0% 0%,100% 100%}to{background-position:100% 100%,0% 0%}}
+@keyframes slide{from{opacity:0;transform:translateX(-26px)}}
+.card{position:relative;padding-top:26px}
+.lv{position:absolute;top:-16px;right:-12px;width:42px;height:42px;border-radius:50%;border:3px solid var(--ol);display:grid;place-items:center;font-size:1.3rem;box-shadow:2px 2px 0 var(--ol);transform:rotate(10deg);animation:wob 3.2s ease-in-out infinite}
+.lv-B{background:#7ED957}.lv-I{background:#4FC3F7}.lv-A{background:#FF7A6B}
+.cd{font-size:.8rem;font-weight:700;margin-top:4px;display:inline-block}
+.cd.warn{background:var(--coin);color:var(--coini);border:2px solid var(--ol);border-radius:8px;padding:2px 8px;animation:blink 1s ease-in-out infinite}
+.cd.late{color:var(--bad)}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;pointer-events:none;overflow:visible}
+#tour{position:fixed;inset:0;z-index:100}
+#thl{position:fixed;display:none;border:4px solid var(--coin);border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);pointer-events:none;transition:all .3s}
+#tcard{position:fixed;width:min(340px,calc(100vw - 16px));background:var(--sf);border:3px solid var(--ol);border-radius:16px;box-shadow:5px 5px 0 var(--ol);padding:14px 16px}
+#tcard h2{margin:.1em 0 .3em}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+@keyframes blink{50%{transform:scale(1.05)}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><header><div class="wrap">
+<div class="bar">
+<div class="brand"><span class="coin" aria-hidden="true">1h</span>SkillSwap</div>
+<div class="ctl">
+<label>Roll number<input id="roll" value="2601030029" readonly style="width:130px"></label>
+<label>Signed in as<select id="me"></select></label>
+<div class="bal" aria-live="polite"><span class="coin" id="hb">0</span>credits</div>
+<button id="theme" type="button">Dark</button>
+<button id="snd" type="button" aria-pressed="false">🔇 Sound off</button>
+</div></div>
+<nav aria-label="Main"><a href="#market">Marketplace</a><a href="#wallet">Wallet</a><a href="#sessions">My Sessions</a><a href="#mentor">Mentor Desk</a></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap">Demo members are fictional. Data is saved in this browser. <button id="reset">Reset demo data</button> <button id="retour" type="button">Take the tour</button></footer>
+<canvas id="fx" popover="manual" aria-hidden="true"></canvas>
+<div id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tt"><div id="thl"></div><div id="tcard"><p class="mu" id="tp"></p><h2 id="tt"></h2><p id="tx"></p><div class="trow"><button id="tk" type="button">Skip tour</button><span><button id="tb" type="button">Back</button> <button class="pri" id="tn" type="button">Next</button></span></div></div></div>
+<dialog id="dlg"><div id="dc"></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script>
+const K='skillswap_v1',H=3600000,CATS=['Programming','Design','Music','Languages','Academics','Wellness'],LV=['Beginner','Intermediate','Advanced'];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const err=m=>({ok:false,m}),ui={q:'',cat:'',lvl:'',sort:'',slots:[]};
+let S;
+function led(m,type,amt,bid,note,ts){S.ledger.push({id:S.ledger.length+1,m,type,amt,bid,note,ts:ts||Date.now()})}
+function mk(o,s,m,ts){const b={id:'BK-'+String(S.seq++).padStart(4,'0')+Math.random().toString(36).slice(2,4).toUpperCase(),offerId:o.id,slotId:s.id,learner:m,mentor:o.mentor,start:s.start,end:s.start+o.dur*60000,cost:o.cost,status:'Booked',rating:null};S.bookings.push(b);s.learner=m;s.booking=b.id;led(m,'Booking',-o.cost,b.id,'Booked: '+o.title,ts);return b}
+function seed(keep){
+const t0=Math.ceil(Date.now()/H)*H;
+S={me:keep?keep.me:'m1',roll:keep?keep.roll:'',seq:1,sid:1,ledger:[],bookings:[],
+members:['Aarav Mehta','Maya Iyer','Kabir Rao','Zoya Khan','Ishaan Verma','Tara Nair'].map((n,i)=>({id:'m'+(i+1),name:n})),offers:[]};
+const D=[['Python for Beginners','m1','Programming','Beginner',60,2,[5,4,5],[-3,30,54,102]],
+['Figma Basics','m2','Design','Beginner',30,1,[4,4,5],[30,78,126]],
+['React Hooks Deep Dive','m3','Programming','Advanced',60,5,[5,5,4],[1,48,96]],
+['Guitar Chords in 30 Minutes','m4','Music','Beginner',30,1,[4,5],[-30,26,52,100]],
+['Conversational Spanish','m5','Languages','Intermediate',60,3,[5,4,4,5],[28,76,124]],
+['Calculus Problem Solving','m6','Academics','Intermediate',60,3,[4,4],[32,56,104]],
+['Data Structures Interview Prep','m1','Programming','Advanced',60,4,[5,5],[34,58,106]],
+['Poster Design with Canva','m2','Design','Beginner',30,1,[4],[36,60,108]],
+['Music Theory Essentials','m3','Music','Intermediate',60,2,[5,4,4],[38,62,110]],
+['French for Travel','m4','Languages','Beginner',30,2,[4,5],[40,64,112]],
+['Mindful Study Habits','m5','Wellness','Beginner',30,1,[5,5,4],[42,66,114]],
+['Statistics with Excel','m6','Academics','Intermediate',30,2,[4,3,4],[44,68,116]],
+['Piano Sight Reading','m2','Music','Advanced',60,4,[5],[50]]];
+D.forEach((d,i)=>S.offers.push({id:'o'+(i+1),title:d[0],mentor:d[1],cat:d[2],lvl:d[3],dur:d[4],cost:d[5],ratings:d[6],slots:d[7].map(h=>({id:'s'+(S.sid++),start:t0+h*H,learner:null,booking:null}))}));
+const O=i=>S.offers[i-1];
+// started session awaiting completion: Maya learns Python from Aarav
+mk(O(1),O(1).slots[0],'m2',t0-5*H);
+// completed session awaiting rating: Aarav learned guitar from Zoya
+const b=mk(O(4),O(4).slots[0],'m1',t0-40*H);b.status='Completed';led('m4','Earning',b.cost,b.id,'Completed: '+O(4).title,t0-29*H);
+// fully booked offer
+mk(O(13),O(13).slots[0],'m3',t0-2*H)}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function load(){try{const j=localStorage.getItem(K);if(j){S=JSON.parse(j);return}}catch(e){}seed();save()}
+const mem=id=>S.members.find(m=>m.id===id),offer=id=>S.offers.find(o=>o.id===id),bk=id=>S.bookings.find(b=>b.id===id);
+const bal=m=>10+S.ledger.filter(l=>l.m===m).reduce((a,l)=>a+l.amt,0);
+const avg=o=>o.ratings.length?o.ratings.reduce((a,b)=>a+b,0)/o.ratings.length:0;
+const open=o=>o.slots.filter(s=>!s.learner&&s.start>Date.now()).length;
+// ---- rules: all credit movement lives here ----
+function book(oid,sid){const o=offer(oid),m=S.me,s=o&&o.slots.find(x=>x.id===sid);
+if(!s)return err('Slot not found.');
+if(o.mentor===m)return err('You can’t book your own offer.');
+if(s.start<=Date.now())return err('This slot has already started or is in the past.');
+if(s.learner)return err('Slot unavailable: another learner already booked it.');
+const act=S.bookings.filter(b=>b.learner===m&&b.status==='Booked');
+if(act.length>=3)return err('Booking limit reached: you already have 3 active bookings. Cancel or complete one first.');
+const end=s.start+o.dur*60000,cl=act.find(b=>s.start<b.end&&end>b.start);
+if(cl)return err('Time clash: this overlaps your session '+cl.id+' ('+offer(cl.offerId).title+', '+fmt(cl.start)+').');
+if(bal(m)<o.cost)return err('Not enough credits: this costs '+o.cost+' and you have '+bal(m)+'.');
+const b=mk(o,s,m);save();return{ok:true,b}}
+function refundOf(b){return b.start-Date.now()>=2*H?b.cost:Math.floor(b.cost/2)}
+function cancel(id){const b=bk(id);if(!b||b.learner!==S.me)return err('Session not found.');
+if(b.status!=='Booked')return err('Only Booked sessions can be cancelled. This one is '+b.status+'.');
+const r=refundOf(b),o=offer(b.offerId),s=o.slots.find(x=>x.id===b.slotId);
+b.status='Cancelled';s.learner=null;s.booking=null;led(b.learner,'Refund',r,b.id,'Cancelled: '+o.title);save();
+return{ok:true,m:'Cancelled '+b.id+'. Refunded '+r+' of '+b.cost+' credits. The slot is open again.'}}
+function complete(id){const b=bk(id);if(!b||b.mentor!==S.me)return err('Only the mentor of this offer can complete it.');
+if(b.status==='Cancelled')return err('A Cancelled session can’t be marked Completed.');
+if(b.status==='Completed')return err('This session is already Completed.');
+if(Date.now()<b.start)return err('You can complete a session only after it starts ('+fmt(b.start)+').');
+b.status='Completed';led(b.mentor,'Earning',b.cost,b.id,'Completed: '+offer(b.offerId).title);save();
+return{ok:true,m:'Completed '+b.id+'. You earned '+b.cost+' credits.'}}
+function rate(id,n){const b=bk(id);if(!b||b.learner!==S.me)return err('Session not found.');
+if(b.status!=='Completed')return err('You can rate only Completed sessions.');
+if(b.rating!=null)return err('You have already rated this session.');
+if(!(n>=1&&n<=5))return err('Rating must be 1 to 5.');
+b.rating=n;offer(b.offerId).ratings.push(n);save();return{ok:true,m:'Thanks! Rating of '+n+' saved.'}}
+function create(f){const e=[];if(f.title.trim().length<3)e.push('Title needs at least 3 characters.');
+if(!CATS.includes(f.cat))e.push('Choose a category.');if(!LV.includes(f.lvl))e.push('Choose a level.');
+if(![30,60].includes(f.dur))e.push('Duration must be 30 or 60 minutes.');
+if(!Number.isInteger(f.cost)||f.cost<1||f.cost>5)e.push('Credit cost must be a whole number from 1 to 5.');
+if(!f.slots.length)e.push('Add at least one future time slot.');
+if(e.length)return err(e.join(' '));
+S.offers.push({id:'o'+(S.offers.length+1),title:f.title.trim(),mentor:S.me,cat:f.cat,lvl:f.lvl,dur:f.dur,cost:f.cost,ratings:[],slots:f.slots.map(t=>({id:'s'+(S.sid++),start:t,learner:null,booking:null}))});
+save();return{ok:true,m:'Offer created.'}}
+// ---- UI ----
+function toast(m,ok){const t=$('toast');t.className='toast msg '+(ok?'ok':'err');t.textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.className='toast';t.textContent=''},4500)}
+function msg(m,ok){const d=$('dmsg');if($('dlg').open&&d){d.className='msg '+(ok?'ok':'err');d.textContent=m}else toast(m,ok)}
+function openD(h){$('dc').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()}
+const coin3=(s,x,y,d,t,l='1h')=>`<div class="cw" style="left:${x}px;top:${y}px;animation-delay:${d}s"><div class="coin3d" style="--s:${s}px;animation-duration:${t}s"><div class="face f" style="font-size:calc(var(--s)*${l.length>2?.27:.38})">${l}</div><div class="face m" style="transform:translateZ(-3px)"></div><div class="face m"></div><div class="face m" style="transform:translateZ(3px)"></div><div class="face b">★</div></div></div>`;
+const stars=o=>o.ratings.length?'★ '+avg(o).toFixed(1)+' ('+o.ratings.length+')':'No ratings yet';
+const V={
+market(){return`<div class="hero"><div><h1>Teach what you know. Learn what you need.</h1><p class="mu">Spend credits on skills you want. Earn them by teaching.</p><p><strong>Roll No: 2601030029</strong></p></div><div class="stage" aria-hidden="true">${coin3(110,70,30,0,6,'1h')}${coin3(72,0,112,.6,4.5,'30min')}${coin3(60,176,4,1.2,5,'45min')}${coin3(34,190,120,.9,3.5,'1h')}<div class="bubble">Teach 1h = learn 1h!</div></div></div>
+<div class="filters"><label>Search title or mentor<input id="q" type="search" value="${esc(ui.q)}"></label>
+<label>Category<select id="cat"><option value="">All</option>${CATS.map(c=>`<option${ui.cat===c?' selected':''}>${c}</option>`).join('')}</select></label>
+<label>Level<select id="lvl"><option value="">All</option>${LV.map(c=>`<option${ui.lvl===c?' selected':''}>${c}</option>`).join('')}</select></label>
+<label>Sort by<select id="sort">${[['','Default'],['cost-asc','Cost: low to high'],['cost-desc','Cost: high to low'],['rate-desc','Rating: high to low'],['rate-asc','Rating: low to high']].map(x=>`<option value="${x[0]}"${ui.sort===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select></label></div>
+<p class="mu" id="cnt" aria-live="polite"></p><div class="grid" id="grid"></div>`},
+wallet(){const L=S.ledger.filter(l=>l.m===S.me).sort((a,b)=>b.ts-a.ts||b.id-a.id),sum=L.reduce((a,l)=>a+l.amt,0);
+return`<h1>Wallet</h1><div class="big"><span class="coin">${bal(S.me)}</span>credits</div>
+<p class="mu">Starting 10 ${sum<0?'−':'+'} ${Math.abs(sum)} from ledger = ${10+sum}. Balance matches the ledger.</p>
+<h2>Ledger</h2>${L.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Session</th><th>Amount</th></tr></thead><tbody>${L.map(l=>`<tr><td>${fmt(l.ts)}</td><td>${l.type}</td><td>${esc(l.note)} <span class="mu">${l.bid}</span></td><td class="${l.amt>0?'pos':l.amt<0?'neg':''}">${l.amt>0?'+':''}${l.amt}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No transactions yet. Book a session or teach one to see activity here.</div>'}`},
+sessions(){const B=S.bookings.filter(b=>b.learner===S.me).sort((a,b)=>a.start-b.start);
+return`<h1>My Sessions</h1><p class="mu">${B.filter(b=>b.status==='Booked').length} of 3 active bookings used.</p>`+(B.length?`<div class="list">${B.map(b=>{const o=offer(b.offerId);return`<div class="row"><div class="g"><div class="id">${b.id}</div><strong>${esc(o.title)}</strong><div class="mu">with ${esc(mem(b.mentor).name)}</div></div><div>${fmt(b.start)}<div class="mu">${o.dur} min</div>${b.status==='Booked'?`<div class="cd" data-id="${b.id}"></div>`:''}</div><div><span class="coin">${b.cost}</span></div><span class="st ${b.status}">${b.status}</span>
+${b.status==='Booked'?`<button class="bad" data-a="cask" data-id="${b.id}">Cancel</button>`:''}
+${b.status==='Completed'?(b.rating!=null?`<span>You rated ★ ${b.rating}</span>`:`<span class="chips" role="group" aria-label="Rate ${esc(o.title)}">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-id="${b.id}" data-n="${n}" aria-label="${n} stars">★${n}</button>`).join('')}</span>`):''}</div>`}).join('')}</div>`:'<div class="empty">No sessions yet. Browse the marketplace and book your first slot.</div>')},
+mentor(){const my=S.offers.filter(o=>o.mentor===S.me),B=S.bookings.filter(b=>b.mentor===S.me).sort((a,b)=>a.start-b.start);
+return`<h1>Mentor Desk</h1><h2>Create an offer</h2><div class="form">
+<label>Title<input id="f-t" maxlength="60"></label>
+<label>Category<select id="f-c"><option value="">Choose…</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+<label>Level<select id="f-l"><option value="">Choose…</option>${LV.map(c=>`<option>${c}</option>`).join('')}</select></label>
+<label>Duration<select id="f-d"><option>30</option><option>60</option></select></label>
+<label>Credit cost (1 to 5)<input id="f-p" type="number" min="1" max="5" value="1"></label>
+<label>Time slot<input id="f-s" type="datetime-local"></label>
+<div class="w"><button data-a="addslot" type="button">Add slot</button><div class="chips" id="sl"></div></div>
+<div class="w"><div id="fm" role="alert" class="msg"></div><button class="pri" data-a="create" type="button">Create offer</button></div></div>
+<h2>Your offers</h2>${my.length?`<div class="list">${my.map(o=>`<div class="row"><div class="g"><strong>${esc(o.title)}</strong><div class="mu">${o.cat} · ${o.lvl} · ${o.dur} min · ${o.cost} credits · ${stars(o)}</div></div><div class="chips">${o.slots.map(s=>`<span class="pill">${fmt(s.start)}${s.learner?' (booked)':''}</span>`).join('')}</div></div>`).join('')}</div>`:'<div class="empty">You have no offers yet. Create one above.</div>'}
+<h2>Bookings on your offers</h2>${B.length?`<div class="list">${B.map(b=>`<div class="row"><div class="g"><div class="id">${b.id}</div><strong>${esc(offer(b.offerId).title)}</strong><div class="mu">Learner: ${esc(mem(b.learner).name)}</div></div><div>${fmt(b.start)}</div><div><span class="coin">${b.cost}</span></div><span class="st ${b.status}">${b.status}</span>${b.status!=='Completed'?`<button class="pri" data-a="done" data-id="${b.id}">Mark completed</button>`:''}</div>`).join('')}</div>`:'<div class="empty">No bookings yet. Learners’ bookings on your offers will show here.</div>'}`}};
+function grid(){let L=S.offers.filter(o=>{const q=ui.q.trim().toLowerCase();return(!q||o.title.toLowerCase().includes(q)||mem(o.mentor).name.toLowerCase().includes(q))&&(!ui.cat||o.cat===ui.cat)&&(!ui.lvl||o.lvl===ui.lvl)});
+const[k,d]=ui.sort.split('-');if(k==='cost')L.sort((a,b)=>d==='asc'?a.cost-b.cost:b.cost-a.cost);if(k==='rate')L.sort((a,b)=>d==='asc'?avg(a)-avg(b):avg(b)-avg(a));
+$('cnt').textContent=L.length+' offer'+(L.length===1?'':'s');
+$('grid').innerHTML=L.length?L.map(o=>{const n=open(o);return`<article class="card${n?'':' full'}">${lvlBadge(o.lvl)}<div class="pills"><span class="pill">${o.cat}</span><span class="pill">${o.lvl}</span><span class="pill">${o.dur} min</span></div><h3>${esc(o.title)}</h3><p class="mu">with ${esc(mem(o.mentor).name)}${o.mentor===S.me?' (you)':''}</p><div class="foot"><span class="coin" title="Credit cost">${o.cost}</span><span>${stars(o)}</span><span class="mu">${n?n+' open slot'+(n>1?'s':''):''}</span><span class="r">${n?`<button class="pri" data-a="slots" data-id="${o.id}">View slots</button>`:'<button disabled>Fully Booked</button>'}</span></div></article>`}).join(''):'<div class="empty" style="grid-column:1/-1">No offers match. Clear a filter or try another search.</div>'}
+function render(){const r=['market','wallet','sessions','mentor'].includes(location.hash.slice(1))?location.hash.slice(1):'market';
+document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+r)&&a.setAttribute('aria-current','page'));
+$('me').innerHTML=S.members.map(m=>`<option value="${m.id}"${m.id===S.me?' selected':''}>${m.name}</option>`).join('');
+{const v=String(bal(S.me)),h=$('hb');if(h.textContent!==v){h.textContent=v;h.classList.remove('flip');void h.offsetWidth;h.classList.add('flip')}}
+$('main').innerHTML=V[r]();if(r==='market')grid();if(r==='mentor')slotChips();tick()}
+function slotChips(){$('sl').innerHTML=ui.slots.map((t,i)=>`<span class="pill">${fmt(t)} <button data-a="rm" data-i="${i}" aria-label="Remove slot" style="min-height:0;padding:0 6px;border:0">×</button></span>`).join('')||'<span class="mu">No slots added yet.</span>'}
+function slotsDlg(oid){const o=offer(oid);openD(`<h2 style="margin-top:0">${esc(o.title)}</h2><p class="mu">with ${esc(mem(o.mentor).name)} · ${o.dur} min · ${o.cost} credits</p><div id="dmsg" role="alert" class="msg"></div>${o.slots.slice().sort((a,b)=>a.start-b.start).map(s=>`<div class="slot"><span>${fmt(s.start)}</span>${s.start<=Date.now()?'<span class="mu">Past</span>':s.learner?'<span class="mu">Taken</span>':`<button class="pri" data-a="book" data-o="${o.id}" data-s="${s.id}">Book for ${o.cost}</button>`}</div>`).join('')}<p style="text-align:right"><button data-a="close">Close</button></p>`)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,d=t.dataset;
+if(a==='slots')slotsDlg(d.id);
+else if(a==='close')$('dlg').close();
+else if(a==='book'){const r=book(d.o,d.s);if(!r.ok){msg(r.m,false);return}const o=offer(d.o);render();burst();snd('book');openD(`<h2 style="margin-top:0">Booking confirmed</h2><div class="msg ok">Your booking ID is <strong>${r.b.id}</strong></div><p><strong>${esc(o.title)}</strong> with ${esc(mem(o.mentor).name)}</p><p>${fmt(r.b.start)} · ${o.dur} min</p><p>${o.cost} credits deducted. New balance: <strong>${bal(S.me)}</strong>.</p><p style="text-align:right"><button class="pri" data-a="close">Done</button></p>`)}
+else if(a==='cask'){const b=bk(d.id),r=refundOf(b);openD(`<h2 style="margin-top:0">Cancel ${b.id}?</h2><p>${r===b.cost?'More than 2 hours before the start: full refund.':'Less than 2 hours before the start: 50% refund, rounded down.'}</p><p>You will get <strong>${r}</strong> of ${b.cost} credits back.</p><div id="dmsg" role="alert" class="msg"></div><p style="text-align:right"><button data-a="close">Keep session</button> <button class="bad" data-a="cgo" data-id="${b.id}">Cancel session</button></p>`)}
+else if(a==='cgo'){const r=cancel(d.id);$('dlg').close();toast(r.m,r.ok);render()}
+else if(a==='done'){const r=complete(d.id);toast(r.m,r.ok);render();if(r.ok){burst();snd('done')}}
+else if(a==='rate'){const r=rate(d.id,+d.n);toast(r.m,r.ok);render()}
+else if(a==='addslot'){const v=$('f-s').value,ts=v?new Date(v).getTime():NaN;
+if(isNaN(ts)||ts<=Date.now()){$('fm').className='msg err';$('fm').textContent='Pick a valid future date and time for the slot.';return}
+if(!ui.slots.includes(ts))ui.slots.push(ts);ui.slots.sort((a,b)=>a-b);$('f-s').value='';$('fm').className='msg';$('fm').textContent='';slotChips()}
+else if(a==='rm'){ui.slots.splice(+d.i,1);slotChips()}
+else if(a==='create'){const r=create({title:$('f-t').value,cat:$('f-c').value,lvl:$('f-l').value,dur:+$('f-d').value,cost:Number($('f-p').value),slots:ui.slots.slice()});
+if(!r.ok){$('fm').className='msg err';$('fm').textContent=r.m;return}ui.slots=[];toast(r.m,true);render()}});
+$('dlg').addEventListener('close',render);
+document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;grid()}
+if(e.target.id==='roll'){S.roll=e.target.value;save()}});
+document.addEventListener('change',e=>{const i=e.target.id;
+if(i==='cat'||i==='lvl'||i==='sort'){ui[i]=e.target.value;grid()}
+if(i==='me'){S.me=e.target.value;save();render()}});
+$('reset').onclick=()=>{seed({me:S.me,roll:S.roll});save();render();toast('Demo data restored.',true)};
+window.addEventListener('hashchange',render);
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card');document.querySelectorAll('.card.tilt').forEach(x=>{if(x!==c){x.classList.remove('tilt');x.style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transform=`perspective(700px) rotateX(${(-py*12).toFixed(1)}deg) rotateY(${(px*12).toFixed(1)}deg) translateZ(8px)`});
+(function(){const root=document.documentElement;let t=null;try{t=localStorage.getItem('skillswap_theme')}catch(e){}
+const dk=()=>t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+function apply(){const d=dk(),b=$('theme');root.setAttribute('data-theme',d?'dark':'light');b.textContent=d?'☀️ Light':'🌙 Dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');setTimeout(()=>window.netColors&&window.netColors(),30)}
+$('theme').onclick=()=>{t=dk()?'light':'dark';try{localStorage.setItem('skillswap_theme',t)}catch(e){}apply()};apply()})();
+(function(){const cv=$('net'),g=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,N=[],C=[],P={x:-999,y:-999},col={},fc=0;
+const R=150,F=[];
+function colors(){const s=getComputedStyle(document.documentElement),v=k=>s.getPropertyValue(k).trim();col={ac:v('--ac'),coin:v('--coin'),ol:v('--ol'),sf:v('--sf')}}
+function near(a){let b=null,bd=1e9;N.forEach(n=>{if(n===a)return;const d=Math.hypot(n.x-a.x,n.y-a.y);if(d<R&&d<bd){bd=d;b=n}});return b}
+function spawn(c){const a=N[Math.floor(Math.random()*N.length)];c.a=a;c.b=near(a);c.t=0;c.s=.014+Math.random()*.014;c.l=['30min','45min','1h'][Math.floor(Math.random()*3)]}
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(64,W*H/17000));while(N.length<n)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7,ph:Math.random()*6});N.length=n;C=[];for(let i=0;i<Math.max(4,Math.round(n/4));i++){const c={};spawn(c);C.push(c)}}
+function person(n0){const n={x:n0.x,y:n0.y+Math.sin(fc/22+n0.ph)*3};g.lineWidth=2;g.strokeStyle=col.ol;g.globalAlpha=.85;g.fillStyle=col.ac;g.beginPath();g.arc(n.x,n.y+11,8,Math.PI,0);g.closePath();g.fill();g.stroke();g.fillStyle=col.sf;g.beginPath();g.arc(n.x,n.y,5.5,0,7);g.fill();g.stroke();g.globalAlpha=1}
+function frame(){if(!(fc++%120))colors();g.clearRect(0,0,W,H);
+N.forEach(n=>{if(!rm){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;const d=Math.hypot(P.x-n.x,P.y-n.y);if(d<160&&d>30){n.x+=(P.x-n.x)*.004;n.y+=(P.y-n.y)*.004}}});
+g.lineWidth=1.6;g.strokeStyle=col.ac;
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const d=Math.hypot(N[i].x-N[j].x,N[i].y-N[j].y);if(d<R){g.globalAlpha=(1-d/R)*.5;g.beginPath();g.moveTo(N[i].x,N[i].y);g.lineTo(N[j].x,N[j].y);g.stroke()}}
+N.forEach(n=>{const d=Math.hypot(P.x-n.x,P.y-n.y);if(d<170){g.globalAlpha=(1-d/170)*.7;g.strokeStyle=col.coin;g.lineWidth=2.4;g.beginPath();g.moveTo(n.x,n.y);g.lineTo(P.x,P.y);g.stroke()}});
+g.globalAlpha=1;N.forEach(person);
+C.forEach(c=>{if(!c.b){spawn(c);return}c.t+=rm?0:c.s;if(c.t>=1){F.push({x:c.b.x,y:c.b.y,t:0});spawn(c);return}const x=c.a.x+(c.b.x-c.a.x)*c.t,y=c.a.y+(c.b.y-c.a.y)*c.t;for(let k=1;k<=4;k++){const tt=Math.max(0,c.t-k*.03);g.globalAlpha=.5-k*.1;g.fillStyle=col.coin;g.beginPath();g.arc(c.a.x+(c.b.x-c.a.x)*tt,c.a.y+(c.b.y-c.a.y)*tt,11-2*k,0,7);g.fill()}g.globalAlpha=1;g.fillStyle=col.coin;g.strokeStyle=col.ol;g.lineWidth=2;g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();g.fillStyle=col.ol;g.font='800 8px system-ui,sans-serif';g.textAlign='center';g.fillText(c.l,x,y+3)});
+for(let i=F.length-1;i>=0;i--){const f=F[i];f.t+=rm?1:.025;if(f.t>=1){F.splice(i,1);continue}g.globalAlpha=1-f.t;g.strokeStyle=col.coin;g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,10+f.t*34,0,7);g.stroke();g.font='800 16px system-ui,sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle=col.ol;g.strokeText('+1',f.x,f.y-18-f.t*34);g.fillStyle=col.coin;g.fillText('+1',f.x,f.y-18-f.t*34)}g.globalAlpha=1;
+if(!rm)requestAnimationFrame(frame)}
+addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY});addEventListener('pointerleave',()=>{P.x=P.y=-999});
+addEventListener('resize',()=>{size();if(rm)frame()});window.netColors=colors;colors();size();frame()})();
+function lvlBadge(l){return`<span class="lv lv-${l[0]}" role="img" aria-label="${l} level" title="${l}">${{B:'🌱',I:'⚡',A:'🔥'}[l[0]]}</span>`}
+function fd(ms){const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m '+String(s%60).padStart(2,'0')+'s'}
+function tick(){document.querySelectorAll('.cd').forEach(e=>{const b=bk(e.dataset.id);if(!b||b.status!=='Booked'){e.textContent='';e.className='cd';return}const left=b.start-Date.now(),free=left-2*H;let t,c='';
+if(left<=0){t='Started. Cancelling now refunds 50%.';c='late'}
+else if(free>0){t='Starts in '+fd(left)+'. Free cancellation ends in '+fd(free);if(free<=3600000){c='warn';t='⚠️ '+t}}
+else{t='Starts in '+fd(left)+'. Free cancellation closed: 50% refund.';c='late'}
+e.textContent=t;e.className='cd '+c})}
+setInterval(tick,1000);
+let sndOn=false,ac;try{sndOn=localStorage.getItem('skillswap_snd')==='1'}catch(e){}
+function tone(f,t0,d){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t0;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(.1,n+.01);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.05)}
+function snd(k){if(!sndOn)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(k==='done')[784,988,1319].forEach((f,i)=>tone(f,i*.09,.18));else{tone(988,0,.08);tone(1319,.08,.35)}}catch(e){}}
+function sndUI(){const b=$('snd');b.textContent=sndOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',String(sndOn))}
+$('snd').onclick=()=>{sndOn=!sndOn;try{localStorage.setItem('skillswap_snd',sndOn?'1':'0')}catch(e){}sndUI();snd('book')};sndUI();
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cv=$('fx'),g=cv.getContext('2d'),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+try{if(!cv.matches(':popover-open'))cv.showPopover()}catch(e){}
+const cols=['#F2B01E','#0F766E','#FF6B6B','#4FC3F7','#9B5DE5','#7ED957'],P=[];
+for(let i=0;i<110;i++){const a=-Math.PI/2+(Math.random()-.5)*1.7,v=9+Math.random()*13,coin=i%4===0;P.push({x:W/2,y:H*.62,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,vr:(Math.random()-.5)*.4,s:coin?9+Math.random()*4:6+Math.random()*6,c:coin?'#F2B01E':cols[i%cols.length],coin})}
+let f=0;(function step(){g.clearRect(0,0,W,H);f++;P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.fillStyle=p.c;g.strokeStyle='#14213D';g.lineWidth=2;
+if(p.coin){g.scale(Math.abs(Math.cos(p.r)),1);g.beginPath();g.arc(0,0,p.s,0,7);g.fill();g.stroke()}else{g.rotate(p.r);g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}g.restore()});
+if(f<130)requestAnimationFrame(step);else{g.clearRect(0,0,W,H);try{cv.hidePopover()}catch(e){}}})()}
+const TS=[{t:'Welcome to SkillSwap',x:'Teach what you know, learn what you need, and pay in time credits. This short tour shows the key spots.'},
+{s:'#me',t:'Switch members here',x:'Book a session as one member, then switch to the mentor to complete it. You can test both sides of an exchange from this menu.'},
+{s:'.bal',t:'Your credit balance',x:'Everyone starts with 10 credits. Booking spends credits, and mentors earn them only when a session is completed.'},
+{s:'nav',t:'Four sections',x:'Browse the Marketplace, track credits in the Wallet, manage bookings in My Sessions, and create offers in the Mentor Desk.'},
+{s:'a[href="#mentor"]',t:'Mentor Desk',x:'Mentors see bookings on their offers here and mark them Completed after the start time to earn credits.'},
+{s:'#snd',t:'Sound and theme',x:'Turn coin sounds on, or switch between light and dark mode. Sound is off by default.'}];
+let ti=-1;
+function tour(i){ti=i;const el=$('tour');if(i<0||i>=TS.length){el.hidden=true;try{localStorage.setItem('skillswap_tour','1')}catch(e){}return}
+const s=TS[i],tg=s.s?document.querySelector(s.s):null,h=$('thl'),c=$('tcard');scrollTo(0,0);el.hidden=false;
+$('tt').textContent=s.t;$('tx').textContent=s.x;$('tp').textContent='Step '+(i+1)+' of '+TS.length;$('tb').hidden=i===0;$('tn').textContent=i===TS.length-1?'Done':'Next';
+el.style.background=tg?'transparent':'rgba(0,0,0,.62)';
+const cw=c.offsetWidth,ch=c.offsetHeight;
+if(tg){const r=tg.getBoundingClientRect();h.style.display='block';h.style.left=r.left-6+'px';h.style.top=r.top-6+'px';h.style.width=r.width+12+'px';h.style.height=r.height+12+'px';
+const below=r.bottom+18+ch<innerHeight;c.style.top=(below?r.bottom+18:Math.max(8,r.top-ch-18))+'px';c.style.left=Math.min(Math.max(8,r.left),innerWidth-cw-8)+'px'}
+else{h.style.display='none';c.style.top=(innerHeight-ch)/2+'px';c.style.left=(innerWidth-cw)/2+'px'}
+$('tn').focus()}
+$('tn').onclick=()=>tour(ti+1);$('tb').onclick=()=>tour(ti-1);$('tk').onclick=()=>tour(-1);$('retour').onclick=()=>tour(0);
+addEventListener('resize',()=>{if(!$('tour').hidden)tour(ti)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden)tour(-1)});
+load();render();
+try{if(!localStorage.getItem('skillswap_tour'))setTimeout(()=>tour(0),600)}catch(e){}
+{const g=$('grid');if(g){g.classList.add('pop');setTimeout(()=>g.classList.remove('pop'),1500)}}
+</script>
+</body>
+</html>
